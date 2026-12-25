@@ -1,0 +1,32 @@
+[
+  {
+    "constant": "OLD_CURRICULUM_PDF",
+    "fileName": "IBS Old Curriculum AY2023 2024.pdf",
+    "mimeType": "application/pdf",
+    "byteLength": 168502,
+    "sha256": "a917851b0ccaf273ea2fff5e6a9a9b3d6469dea86bb2108214f74c65cc185505",
+    "curriculumVersion": "OLD_AY2023_2024"
+  },
+  {
+    "constant": "NEW_CURRICULUM_PDF",
+    "fileName": "IBS New Curriculum AY2025 2026.pdf",
+    "mimeType": "application/pdf",
+    "byteLength": 191772,
+    "sha256": "e01fd8e4778a0126bca16748afcce400a45be3484e7c65ef6c533f66cda39ef0",
+    "curriculumVersion": "NEW_AY2025_2026"
+  },
+  {
+    "constant": "KLD_CURRICULUM_LOGO",
+    "fileName": "template-kld-seal.jpeg",
+    "mimeType": "image/jpeg",
+    "byteLength": 20952,
+    "sha256": "fccb14c11df52d24f4ebb42c8a3c08c976253139ba3372e823ce83dce4ef2f23"
+  },
+  {
+    "constant": "BP_CURRICULUM_LOGO",
+    "fileName": "template-bagong-pilipinas.png",
+    "mimeType": "image/png",
+    "byteLength": 47129,
+    "sha256": "f3f2bb07cd178805686960e9fd5e3f89dde83c03eb475a6a82a2c16bc3c68839"
+  }
+]

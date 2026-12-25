@@ -1,0 +1,439 @@
+{
+  "fixtureSuite": {
+    "passed": 66,
+    "total": 66,
+    "results": [
+      {
+        "id": "TC-01",
+        "name": "Domain suffix rejects external Gmail",
+        "status": "PASS",
+        "detail": "OK"
+      },
+      {
+        "id": "TC-02",
+        "name": "Institutional @kld.edu.ph passes domain regex",
+        "status": "PASS",
+        "detail": "OK"
+      },
+      {
+        "id": "TC-03",
+        "name": "Curriculum tab routing isolation check",
+        "status": "PASS",
+        "detail": "OK"
+      },
+      {
+        "id": "TC-04",
+        "name": "Old->New catalog row & unit-sum integrity",
+        "status": "PASS",
+        "detail": "OLD=51(133u), NEW=46(136u)"
+      },
+      {
+        "id": "TC-05",
+        "name": "GWA 2.25 exact boundary passes",
+        "status": "PASS",
+        "detail": "OK"
+      },
+      {
+        "id": "TC-06",
+        "name": "GWA 2.26 fails PH scale",
+        "status": "PASS",
+        "detail": "OK"
+      },
+      {
+        "id": "TC-07",
+        "name": "NSTP excluded, INC/DRP excluded",
+        "status": "PASS",
+        "detail": "OK"
+      },
+      {
+        "id": "TC-08",
+        "name": "GWA retake policy ALL_ATTEMPTS vs LATEST_ONLY",
+        "status": "PASS",
+        "detail": "OK"
+      },
+      {
+        "id": "TC-09",
+        "name": "Fundamental failure (BPSY101) fails strict",
+        "status": "PASS",
+        "detail": "OK"
+      },
+      {
+        "id": "TC-10",
+        "name": "Remediated fundamental keeps strict FAIL, progression PASS",
+        "status": "PASS",
+        "detail": "OK"
+      },
+      {
+        "id": "TC-11",
+        "name": "Board course failure (PPSY106 Abnormal) flags FAIL",
+        "status": "PASS",
+        "detail": "OK"
+      },
+      {
+        "id": "TC-12",
+        "name": "Old Psych Assessment lab (PSY 3104) flagged as board",
+        "status": "PASS",
+        "detail": "OK"
+      },
+      {
+        "id": "TC-13",
+        "name": "Old slash prereq PSY 1200/L blocks if lab missing",
+        "status": "PASS",
+        "detail": "OK"
+      },
+      {
+        "id": "TC-14",
+        "name": "New coreq CHEM104A warns if CHEM104B absent",
+        "status": "PASS",
+        "detail": "OK"
+      },
+      {
+        "id": "TC-15",
+        "name": "Senior Standing blocks EPSY107 w/ 1 psych backlog",
+        "status": "PASS",
+        "detail": "OK"
+      },
+      {
+        "id": "TC-16",
+        "name": "Senior Standing allows 1 GE backlog + EPSY102 regex",
+        "status": "PASS",
+        "detail": "OK"
+      },
+      {
+        "id": "TC-17",
+        "name": "Exact match PSY 2202 -> PPSY106 (no petition)",
+        "status": "PASS",
+        "detail": "OK"
+      },
+      {
+        "id": "TC-18",
+        "name": "Alias RZL 1000 -> RZL001 (no petition)",
+        "status": "PASS",
+        "detail": "OK"
+      },
+      {
+        "id": "TC-19",
+        "name": "Alias PSY 3200 -> PPSY112 (no petition)",
+        "status": "PASS",
+        "detail": "OK"
+      },
+      {
+        "id": "TC-20",
+        "name": "PE 1101 Heath typo fixed -> PE001",
+        "status": "PASS",
+        "detail": "OK"
+      },
+      {
+        "id": "TC-21",
+        "name": "PE 2204 (Sports) NOT falsely matched to PE004D (Dance)",
+        "status": "PASS",
+        "detail": "OK"
+      },
+      {
+        "id": "TC-22",
+        "name": "PSY 4101 (Clinical) flags NOT_IN_NEW_CURRICULUM",
+        "status": "PASS",
+        "detail": "OK"
+      },
+      {
+        "id": "TC-23",
+        "name": "PSY 1200L triggers LEC_LAB_MERGE_RISK bypass",
+        "status": "PASS",
+        "detail": "OK"
+      },
+      {
+        "id": "TC-24",
+        "name": "PSY 3104 (Lab sans L suffix) triggers LEC_LAB_MERGE_RISK",
+        "status": "PASS",
+        "detail": "OK"
+      },
+      {
+        "id": "TC-25",
+        "name": "Y1S1 blocks 25u (hard cap 24, no overload)",
+        "status": "PASS",
+        "detail": "OK"
+      },
+      {
+        "id": "TC-26",
+        "name": "Y4S1 allows 12u (6 base + 6 overload)",
+        "status": "PASS",
+        "detail": "OK"
+      },
+      {
+        "id": "TC-27",
+        "name": "Y4S1 blocks 13u (exceeds hard max 12)",
+        "status": "PASS",
+        "detail": "OK"
+      },
+      {
+        "id": "TC-28",
+        "name": "Old Curriculum 4th Year (26u) extends cleanly to Y5S1",
+        "status": "PASS",
+        "detail": "Y4S1:12u, Y4S2:11u, Y5S1_EXT:3u"
+      },
+      {
+        "id": "TC-29",
+        "name": "Greek homoglyph normalization (BIO117B)",
+        "status": "PASS",
+        "detail": "OK"
+      },
+      {
+        "id": "TC-30",
+        "name": "Header identity detects student ID & surname",
+        "status": "PASS",
+        "detail": "OK"
+      },
+      {
+        "id": "TC-31",
+        "name": "OCR cross-validator detects GRADE_MISMATCH accurately",
+        "status": "PASS",
+        "detail": "OK"
+      },
+      {
+        "id": "TC-32",
+        "name": "SHA-256 hex digest produces 64 lowercase hex chars",
+        "status": "PASS",
+        "detail": "OK"
+      },
+      {
+        "id": "TC-33",
+        "name": "Every source and target row is covered once by the crosswalk",
+        "status": "PASS",
+        "detail": "OK"
+      },
+      {
+        "id": "TC-34",
+        "name": "Both catalogs match all eight source component totals",
+        "status": "PASS",
+        "detail": "OK"
+      },
+      {
+        "id": "TC-35",
+        "name": "Prospectus preserves PDF order instead of alphabetical code order",
+        "status": "PASS",
+        "detail": "OK"
+      },
+      {
+        "id": "TC-36",
+        "name": "Full prospectuses preserve 133/136 units and separate LEC/LAB totals",
+        "status": "PASS",
+        "detail": "OK"
+      },
+      {
+        "id": "TC-37",
+        "name": "Printed old numeric anomaly is preserved without a silent swap",
+        "status": "PASS",
+        "detail": "OK"
+      },
+      {
+        "id": "TC-38",
+        "name": "New prerequisite display retains PEE text while logic uses PE001",
+        "status": "PASS",
+        "detail": "OK"
+      },
+      {
+        "id": "TC-39",
+        "name": "Mapped retake uses the new target title and four numeric components",
+        "status": "PASS",
+        "detail": "OK"
+      },
+      {
+        "id": "TC-40",
+        "name": "Merged and changed requirements are held for review",
+        "status": "PASS",
+        "detail": "OK"
+      },
+      {
+        "id": "TC-41",
+        "name": "Study-plan totals use planned work and extension labels",
+        "status": "PASS",
+        "detail": "OK"
+      },
+      {
+        "id": "TC-42",
+        "name": "Renderer keeps grouped headers, blank signatures, notes and escaped text",
+        "status": "PASS",
+        "detail": "OK"
+      },
+      {
+        "id": "TC-43",
+        "name": "Rounding to two decimals occurs before GWA comparison",
+        "status": "PASS",
+        "detail": "OK"
+      },
+      {
+        "id": "TC-44",
+        "name": "Catalog totals mismatch fails before generating a document",
+        "status": "PASS",
+        "detail": "OK"
+      },
+      {
+        "id": "TC-45",
+        "name": "New-only requirements have no invented old equivalents",
+        "status": "PASS",
+        "detail": "OK"
+      },
+      {
+        "id": "TC-46",
+        "name": "Failed or passed courses never disappear from a full prospectus",
+        "status": "PASS",
+        "detail": "OK"
+      },
+      {
+        "id": "TC-47",
+        "name": "Old project PDF reconstructs the exact reviewed bytes",
+        "status": "PASS",
+        "detail": "OK"
+      },
+      {
+        "id": "TC-48",
+        "name": "New project PDF reconstructs the exact reviewed bytes",
+        "status": "PASS",
+        "detail": "OK"
+      },
+      {
+        "id": "TC-49",
+        "name": "File IDs, URLs and unknown curriculum versions are rejected",
+        "status": "PASS",
+        "detail": "OK"
+      },
+      {
+        "id": "TC-50",
+        "name": "Missing asset object produces an actionable error",
+        "status": "PASS",
+        "detail": "OK"
+      },
+      {
+        "id": "TC-51",
+        "name": "Malformed base64 is rejected before decoding",
+        "status": "PASS",
+        "detail": "OK"
+      },
+      {
+        "id": "TC-52",
+        "name": "Missing chunks fail the decoded byte-length check",
+        "status": "PASS",
+        "detail": "OK"
+      },
+      {
+        "id": "TC-53",
+        "name": "A renamed text file is rejected as a PDF",
+        "status": "PASS",
+        "detail": "OK"
+      },
+      {
+        "id": "TC-54",
+        "name": "A truncated PDF without its EOF marker is rejected",
+        "status": "PASS",
+        "detail": "OK"
+      },
+      {
+        "id": "TC-55",
+        "name": "Changed PDF body bytes fail the integrity checksum",
+        "status": "PASS",
+        "detail": "OK"
+      },
+      {
+        "id": "TC-56",
+        "name": "Wrong PDF MIME metadata is rejected",
+        "status": "PASS",
+        "detail": "OK"
+      },
+      {
+        "id": "TC-57",
+        "name": "PDF metadata must match the reviewed version and manifest",
+        "status": "PASS",
+        "detail": "OK"
+      },
+      {
+        "id": "TC-58",
+        "name": "Both source logos become embedded image data URLs",
+        "status": "PASS",
+        "detail": "OK"
+      },
+      {
+        "id": "TC-59",
+        "name": "Validation reports metadata without disclosing PDF payloads",
+        "status": "PASS",
+        "detail": "OK"
+      },
+      {
+        "id": "TC-60",
+        "name": "An empty chunk collection fails clearly",
+        "status": "PASS",
+        "detail": "OK"
+      },
+      {
+        "id": "TC-61",
+        "name": "Non-string asset chunks are rejected",
+        "status": "PASS",
+        "detail": "OK"
+      },
+      {
+        "id": "TC-62",
+        "name": "Oversized declared assets fail the application guard",
+        "status": "PASS",
+        "detail": "OK"
+      },
+      {
+        "id": "TC-63",
+        "name": "Noncanonical base64 padding bits are rejected",
+        "status": "PASS",
+        "detail": "OK"
+      },
+      {
+        "id": "TC-64",
+        "name": "A modified returned blob cannot corrupt the execution cache",
+        "status": "PASS",
+        "detail": "OK"
+      },
+      {
+        "id": "TC-65",
+        "name": "Unknown embedded asset keys are rejected",
+        "status": "PASS",
+        "detail": "OK"
+      },
+      {
+        "id": "TC-66",
+        "name": "Malformed image bytes cannot be used as a source logo",
+        "status": "PASS",
+        "detail": "OK"
+      }
+    ]
+  },
+  "integrationChecks": [
+    {
+      "name": "Template configure and print succeed with all Drive/network methods blocked",
+      "status": "PASS"
+    },
+    {
+      "name": "Optional cleanup removes exactly the five legacy keys and retains operational settings",
+      "status": "PASS"
+    },
+    {
+      "name": "Missing 14_CurriculumPdf_Old.gs fails before bootstrap external writes",
+      "status": "PASS"
+    },
+    {
+      "name": "Missing 15_CurriculumPdf_New.gs fails before bootstrap external writes",
+      "status": "PASS"
+    },
+    {
+      "name": "Missing 16_CurriculumLogoAssets.gs fails before bootstrap external writes",
+      "status": "PASS"
+    },
+    {
+      "name": "Missing asset-store module produces a clear bootstrap error",
+      "status": "PASS"
+    },
+    {
+      "name": "HTML client script and manifest parse",
+      "status": "PASS"
+    },
+    {
+      "name": "Curriculum loaders contain no Drive, URL-fetch or property reads",
+      "status": "PASS"
+    }
+  ],
+  "liveServicesUsed": false
+}

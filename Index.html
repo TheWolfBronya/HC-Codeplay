@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>KLD BS Psychology — Enrollment &amp; Advising</title>
+<style>
+  :root {
+    --navy:#1b365d; --purple:#5b3e96; --teal:#0f766e;
+    --amber:#b45309; --red:#991b1b; --bg:#f4f6fa;
+    --card:#ffffff; --border:#cbd5e1; --text:#1f2937; --muted:#64748b;
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:system-ui,-apple-system,Segoe UI,Arial,sans-serif;
+         background:var(--bg); color:var(--text); font-size:14px; }
+  header { background:var(--navy); color:#fff; padding:14px 20px;
+           display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; }
+  header h1 { margin:0; font-size:17px; }
+  .badge { background:var(--purple); color:#fff; padding:3px 9px; border-radius:99px;
+           font-size:11px; font-weight:600; margin-left:6px; }
+  nav { display:flex; gap:6px; padding:10px 18px; background:#fff;
+        border-bottom:1px solid var(--border); flex-wrap:wrap; }
+  nav button { border:1px solid var(--border); background:#f8fafc; color:var(--navy);
+               padding:7px 14px; border-radius:6px; cursor:pointer; font-weight:600; }
+  nav button.active { background:var(--navy); color:#fff; border-color:var(--navy); }
+  main { max-width:1080px; margin:18px auto; padding:0 14px 40px; }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:10px;
+          padding:18px; margin-bottom:16px; box-shadow:0 1px 2px rgba(0,0,0,.04); }
+  .card h2 { margin:0 0 12px; font-size:15px; color:var(--navy);
+             border-bottom:2px solid #e2e8f0; padding-bottom:6px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:12px; }
+  label { display:block; font-size:12px; font-weight:600; color:var(--muted); margin-bottom:4px; }
+  input, select, textarea { width:100%; padding:8px; border:1px solid var(--border);
+                            border-radius:6px; font-size:13px; }
+  button.primary { background:var(--navy); color:#fff; border:none; padding:9px 16px;
+                   border-radius:6px; font-weight:600; cursor:pointer; }
+  button.teal { background:var(--teal); color:#fff; border:none; padding:8px 14px;
+                border-radius:6px; font-weight:600; cursor:pointer; }
+  button.amber { background:var(--amber); color:#fff; border:none; padding:8px 14px;
+                 border-radius:6px; font-weight:600; cursor:pointer; }
+  table { width:100%; border-collapse:collapse; font-size:12px; margin-top:8px; }
+  th { background:var(--navy); color:#fff; text-align:left; padding:7px 8px; }
+  td { border-bottom:1px solid #e2e8f0; padding:6px 8px; }
+  tr:nth-child(even) td { background:#f8fafc; }
+  .pill { display:inline-block; padding:2px 8px; border-radius:99px; font-size:11px;
+          font-weight:700; }
+  .ok { background:#d1fae5; color:var(--teal); }
+  .warn { background:#fef3c7; color:var(--amber); }
+  .err { background:#fee2e2; color:var(--red); }
+  .kpi { display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:10px; }
+  .kpi-box { background:#f8fafc; border-left:4px solid var(--purple); padding:10px 12px;
+             border-radius:6px; }
+  .kpi-box .val { font-size:20px; font-weight:800; color:var(--navy); }
+  .kpi-box .lbl { font-size:11px; color:var(--muted); }
+  .hidden { display:none; }
+  #toast { margin-top:10px; font-size:13px; font-weight:600; }
+
+  /* Template views use the two PDFs' grouped columns, green headers and gray bands. */
+  .template-preview { overflow-x:auto; margin-top:16px; }
+  .curriculum-sheet { width:8.1in; margin:0 auto 18px; background:white; color:black;
+    font:6.5pt/1.12 "Open Sans",Arial,sans-serif; }
+  .sheet-head { position:relative; text-align:center; min-height:84pt; padding-top:8pt; }
+  .sheet-head .institution { font:bold 12pt Georgia,serif; margin:4pt 42pt 2pt; }
+  .sheet-head .program { font:bold 8pt Arial,sans-serif; margin-top:10pt; }
+  .sheet-head .website { color:#23758b; text-decoration:underline; }
+  .sheet-head img { position:absolute; top:3pt; width:42pt; height:42pt; object-fit:contain; }
+  .sheet-head .logo-left { left:46pt; }
+  .sheet-head .logo-right { right:46pt; }
+  .identity { display:grid; grid-template-columns:63% 37%; margin:12pt 2pt 6pt; font-size:7.5pt; }
+  .green-rule { border-top:2pt solid #274e13; margin-bottom:4pt; }
+  .curriculum-grid { table-layout:fixed; width:100%; border-collapse:collapse; margin:0; font:inherit; }
+  .curriculum-grid .code-col { width:8%; }
+  .curriculum-grid .title-col { width:55%; }
+  .curriculum-grid .num-col { width:3.3%; }
+  .curriculum-grid .prereq-col { width:11%; }
+  .curriculum-grid .signature-col { width:12.8%; }
+  .curriculum-grid th,.curriculum-grid td { border:.4pt solid #222; padding:.65pt 1.2pt;
+    vertical-align:middle; color:black; background:white; overflow-wrap:normal; }
+  .curriculum-grid th { text-align:center; background:#274e13; color:white; font-weight:bold; }
+  .curriculum-grid td:first-child { white-space:nowrap; }
+  .curriculum-grid .numeric { text-align:center; }
+  .curriculum-grid .term-band td { background:#e7e6e6; font-weight:bold; }
+  .curriculum-grid .term-total td { font-weight:bold; }
+  .curriculum-grid .term-total td:first-child { text-align:right; }
+  .is-new .curriculum-grid th.signature { background:white; color:black; }
+  .sheet-bottom { display:grid; grid-template-columns:63% 37%; margin-top:10pt; gap:0; }
+  .sheet-notes { padding:0 9pt 0 2pt; font-size:6pt; }
+  .sheet-notes p { margin:7pt 0; }
+  .summary-title { font-weight:bold; font-style:italic; margin-left:24pt; }
+  .curriculum-summary { width:100%; margin:2pt 0 0; font:italic 6pt Arial,sans-serif; }
+  .curriculum-summary th,.curriculum-summary td { padding:1pt 3pt; text-align:center;
+    border:.4pt solid black; color:black; background:white; }
+  .curriculum-summary th:last-child,.curriculum-summary td:last-child {
+    border:0; text-align:left; font-weight:bold; width:45%; }
+  .summary-total { font-weight:bold; }
+  .curriculum-attribution { display:grid; grid-template-columns:63% 37%; font-size:7pt;
+    margin:12pt 0 0 48pt; }
+  .curriculum-attribution p { margin-top:9pt; }
+  .plan-notice,.advising-remarks { font-size:7pt; margin:7pt 2pt; }
+  .advising-remarks p { margin:2pt 0; }
+  @page { size:8.5in 14in; margin:.55in .2in .3in; }
+  @media print {
+    body { background:white; margin:0; color:black; }
+    body>header,nav,.no-print,main>section:not(#tab-prospectus) { display:none !important; }
+    main { max-width:none; margin:0; padding:0; }
+    #tab-prospectus { display:block !important; padding:0; margin:0; border:0; box-shadow:none; }
+    .print-doc { display:none !important; }
+    body[data-print-document="plan"] #doc-plan,
+    body[data-print-document="prospectus"] #doc-prospectus { display:block !important; }
+    .template-preview { overflow:visible; margin:0; }
+    .curriculum-sheet { margin:0; print-color-adjust:exact; -webkit-print-color-adjust:exact; }
+    .curriculum-grid thead { display:table-header-group; }
+    .curriculum-grid tr { break-inside:avoid; }
+    .term-band { break-after:avoid; }
+    .term-total { break-before:avoid; }
+    .sheet-bottom,.curriculum-attribution { break-inside:avoid; }
+  }
+
+</style>
+</head>
+<body data-print-document="prospectus">
+<header>
+  <div>
+    <h1>KLD BS Psychology — Enrollment &amp; Advising</h1>
+    <div style="font-size:12px;opacity:.85;margin-top:2px;">
+      Signed in as <strong><?= USER_EMAIL ?></strong>
+      <span class="badge"><?= USER_ROLE ?></span>
+    </div>
+  </div>
+  <div style="font-size:12px;opacity:.85;">Domain: @<?= ALLOWED_DOMAIN ?></div>
+</header>
+ 
+<nav id="tabs">
+  <button class="active" onclick="showTab('tab-profile',this)">1. Profile</button>
+  <button onclick="showTab('tab-grades',this)">2. Grades &amp; COG OCR</button>
+  <button onclick="showTab('tab-prospectus',this)">3. Prospectus &amp; Plan</button>
+  <button id="btn-advisees" class="hidden" onclick="showTab('tab-advisees',this)">4. Advisees</button>
+  <button id="btn-admin" class="hidden" onclick="showTab('tab-admin',this)">5. Chair/Dean Console</button>
+</nav>
+ 
+<main>
+  <!-- TAB 1: STUDENT PROFILE -->
+  <section id="tab-profile" class="card">
+    <h2>Student Profile &amp; Curriculum Version</h2>
+    <div class="grid">
+      <div><label>Student Number</label><input id="p-id" placeholder="2023-00142"></div>
+      <div><label>Surname</label><input id="p-sur" placeholder="DELA CRUZ"></div>
+      <div><label>First Name</label><input id="p-first" placeholder="Juan"></div>
+      <div><label>Middle Name</label><input id="p-mid" placeholder="Santos"></div>
+      <div>
+        <label>Curriculum Version</label>
+        <select id="p-curr" onchange="refreshCourseDropdown()">
+          <option value="NEW_AY2025_2026">New Curriculum (AY 2025–2026 · 136u)</option>
+          <option value="OLD_AY2023_2024">Old Curriculum (AY 2023–2024 · 133u)</option>
+        </select>
+      </div>
+      <div><label>Entry AY</label><input id="p-ay" value="2025-2026"></div>
+      <div>
+        <label>Current Year Level</label>
+        <select id="p-yr">
+          <option value="1">1st Year</option><option value="2">2nd Year</option>
+          <option value="3">3rd Year</option><option value="4">4th Year</option>
+        </select>
+      </div>
+      <div>
+        <label>Current Semester</label>
+        <select id="p-sem"><option value="1">1st Semester</option>
+        <option value="2">2nd Semester</option></select>
+      </div>
+      <div><label>Adviser Email (@kld.edu.ph)</label><input id="p-adv"></div>
+    </div>
+    <p style="font-size:12px;color:var(--muted);">
+      Once your first COG batch is validated, your curriculum version locks automatically.
+    </p>
+    <button class="primary" onclick="saveProfile()">Save Profile</button>
+    <div id="toast"></div>
+  </section>
+ 
+  <!-- TAB 2: GRADE ENCODING & OCR -->
+  <section id="tab-grades" class="card hidden">
+    <h2>Step 2 — Encode Grades &amp; Cross-Validate Against COG</h2>
+    <div class="grid">
+      <div><label>Course (from Active Curriculum)</label><select id="g-course"></select></div>
+      <div><label>Term Code</label><input id="g-term" value="2025-2026-S1"></div>
+      <div><label>Academic Year</label><input id="g-ay" value="2025-2026"></div>
+      <div><label>Grade (1.00–5.00, INC, DRP, FA)</label><input id="g-val" placeholder="1.75"></div>
+    </div>
+    <button class="teal" style="margin-top:10px;" onclick="addEncodedRow()">+ Add Course</button>
+    <table id="tbl-encoded"><thead><tr>
+      <th>Term</th><th>Course</th><th>Grade</th><th>Action</th>
+    </tr></thead><tbody></tbody></table>
+ 
+    <h2 style="margin-top:20px;">Step 3 — Attach COG Photo or Paste Google Lens Text</h2>
+    <div class="grid">
+      <div>
+        <label>Verification Mode</label>
+        <select id="ocr-mode" onchange="toggleOcrMode()">
+          <option value="IMAGE_UPLOAD">Camera / Image Upload (Drive API v3 OCR)</option>
+          <option value="LENS_PASTE">Google Lens Text Bridge (Zero Drive Storage)</option>
+        </select>
+      </div>
+      <div id="box-file">
+        <label>Upload COG Image (auto-resized &lt;=1600px JPEG, max 5 MB)</label>
+        <input type="file" id="ocr-file" accept="image/*">
+      </div>
+    </div>
+    <div id="box-lens" class="hidden" style="margin-top:10px;">
+      <label>Paste Google Lens Extracted COG Text</label>
+      <textarea id="ocr-text" rows="5" placeholder="Paste full COG text here..."></textarea>
+    </div>
+    <div style="margin-top:12px;">
+      <button class="primary" onclick="runOcrValidation()">Run OCR &amp; Cross-Validate</button>
+    </div>
+ 
+    <div id="ocr-diff-panel" class="hidden" style="margin-top:16px;">
+      <div id="ocr-summary"></div>
+      <table id="tbl-diff"><thead><tr>
+        <th>Term</th><th>Course</th><th>Encoded</th><th>OCR</th><th>Status</th>
+      </tr></thead><tbody></tbody></table>
+      <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="teal" onclick="commitBatch('CONFIRM_MATCH')">Commit Validated</button>
+        <button class="amber" onclick="commitBatch('ESCALATE_REVIEW')">Escalate Review</button>
+      </div>
+    </div>
+  </section>
+ 
+  <!-- TAB 3: PROSPECTUS & STUDY PLAN -->
+  <section id="tab-prospectus" class="card hidden">
+    <div style="display:flex;justify-content:space-between;align-items:center;" class="no-print">
+      <h2 style="border:none;margin:0;">Prospectus &amp; Generated Study Plan</h2>
+      <div>
+        <button class="teal" onclick="loadProspectus()">Refresh</button>
+        <button class="primary" onclick="printCurriculum('plan')">Print Study Plan</button>
+        <button class="primary" onclick="printCurriculum('prospectus')">Print Prospectus</button>
+      </div>
+    </div>
+    <div id="kpis" class="kpi no-print" style="margin-top:12px;"></div>
+    <h2 class="no-print" style="margin-top:18px;">Generated Study Plan</h2>
+    <div id="doc-plan" class="template-preview print-doc"></div>
+    <h2 class="no-print" style="margin-top:18px;">Course Prospectus</h2>
+    <div id="doc-prospectus" class="template-preview print-doc"></div>
+    <div class="no-print">
+      <h2 style="margin-top:18px;">Academic Progress</h2>
+      <p>Grades and progress details appear here; the template's SIGNATURE cells remain blank.</p>
+      <table id="tbl-prosp"><thead><tr><th>Code</th><th>Grade</th><th>Status</th>
+        <th>Prerequisite / Corequisite</th><th>Petition</th></tr></thead><tbody></tbody></table>
+    </div>
+  </section>
+ 
+  <!-- TAB 4: INSTRUCTOR ADVISEES -->
+  <section id="tab-advisees" class="card hidden">
+    <h2>Assigned Advisees</h2>
+    <button class="teal" onclick="loadAdvisees()">Load Advisees</button>
+    <table id="tbl-advisees"><thead><tr>
+      <th>ID</th><th>Name</th><th>Curriculum</th><th>GWA</th>
+      <th>Critical</th><th>Petitions</th><th>Action</th>
+    </tr></thead><tbody></tbody></table>
+  </section>
+ 
+  <!-- TAB 5: CHAIR / DEAN CONSOLE -->
+  <section id="tab-admin" class="card hidden">
+    <h2>Department Dashboard, Petition Queue &amp; Storage Health</h2>
+    <button class="teal" onclick="loadAdmin()">Refresh Dashboard</button>
+    <div id="admin-kpis" class="kpi" style="margin-top:12px;"></div>
+    <h2 style="margin-top:18px;">Open Petitions</h2>
+    <table id="tbl-pets"><thead><tr>
+      <th>Petition ID</th><th>Student</th><th>Old Course</th>
+      <th>Reason</th><th>Status</th><th>Decide</th>
+    </tr></thead><tbody></tbody></table>
+  </section>
+</main>
+ 
+<script>
+let BOOT = null;
+let ENCODED = [];
+let LAST_BATCH = null;
+ 
+window.onload = function() {
+  google.script.run.withSuccessHandler(function(res) {
+    BOOT = res;
+    if (res.studentProfile) fillProfile(res.studentProfile);
+    const role = res.user.role;
+    if (['INSTRUCTOR','PROGRAM_CHAIR','ASSOCIATE_DEAN','DEAN','SYS_ADMIN'].includes(role)) {
+      document.getElementById('btn-advisees').classList.remove('hidden');
+    }
+    if (['PROGRAM_CHAIR','ASSOCIATE_DEAN','DEAN','SYS_ADMIN'].includes(role)) {
+      document.getElementById('btn-admin').classList.remove('hidden');
+    }
+    refreshCourseDropdown();
+  }).withFailureHandler(toastErr).apiGetSessionBootstrap('');
+};
+ 
+function showTab(id, btn) {
+  document.querySelectorAll('main section').forEach(s => s.classList.add('hidden'));
+  document.getElementById(id).classList.remove('hidden');
+  document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  if (id === 'tab-prospectus') loadProspectus();
+}
+ 
+function toastOk(msg) {
+  const el = document.getElementById('toast');
+  el.style.color = '#0f766e'; el.textContent = msg;
+}
+function toastErr(err) {
+  const msg = err && err.message ? err.message : String(err);
+  const el = document.getElementById('toast');
+  el.style.color = '#991b1b'; el.textContent = 'Error: ' + msg;
+  alert(msg);
+}
+ 
+function fillProfile(p) {
+  document.getElementById('p-id').value = p.student_id || '';
+  document.getElementById('p-sur').value = p.surname || '';
+  document.getElementById('p-first').value = p.first_name || '';
+  document.getElementById('p-mid').value = p.middle_name || '';
+  document.getElementById('p-curr').value = p.curriculum_version || 'NEW_AY2025_2026';
+  document.getElementById('p-ay').value = p.entry_academic_year || '2025-2026';
+  document.getElementById('p-yr').value = p.current_year_level || 1;
+  document.getElementById('p-sem').value = p.current_semester || 1;
+  document.getElementById('p-adv').value = p.adviser_email || '';
+  if (p.curriculum_locked) document.getElementById('p-curr').disabled = true;
+}
+ 
+function refreshCourseDropdown() {
+  if (!BOOT) return;
+  const cv = document.getElementById('p-curr').value;
+  const list = BOOT.catalogs[cv] || [];
+  const sel = document.getElementById('g-course');
+  sel.innerHTML = '';
+  list.forEach(c => {
+    const opt = document.createElement('option');
+    opt.value = c.code;
+    opt.textContent = c.code + ' — ' + c.title + ' (' + c.units + 'u)';
+    sel.appendChild(opt);
+  });
+}
+ 
+function saveProfile() {
+  const payload = {
+    student_id: document.getElementById('p-id').value,
+    surname: document.getElementById('p-sur').value,
+    first_name: document.getElementById('p-first').value,
+    middle_name: document.getElementById('p-mid').value,
+    curriculum_version: document.getElementById('p-curr').value,
+    entry_academic_year: document.getElementById('p-ay').value,
+    current_year_level: Number(document.getElementById('p-yr').value),
+    current_semester: Number(document.getElementById('p-sem').value),
+    adviser_email: document.getElementById('p-adv').value
+  };
+  google.script.run.withSuccessHandler(function(saved) {
+    BOOT.studentProfile = saved;
+    toastOk('Profile saved for ' + saved.student_id + ' (' + saved.curriculum_version + ').');
+  }).withFailureHandler(toastErr).apiSaveStudentProfile(payload, '');
+}
+ 
+function addEncodedRow() {
+  const term = document.getElementById('g-term').value.trim();
+  const ay = document.getElementById('g-ay').value.trim();
+  const sem = /S2$/i.test(term) ? 2 : 1;
+  const code = document.getElementById('g-course').value;
+  const val = document.getElementById('g-val').value.trim().toUpperCase();
+  if (!val) return alert('Enter a grade value.');
+  ENCODED.push({ term_code: term, academic_year: ay, term_num: sem,
+                 course_code: code, raw_grade_value: val, attempt_no: 1 });
+  renderEncoded();
+}
+function renderEncoded() {
+  const tb = document.querySelector('#tbl-encoded tbody');
+  tb.innerHTML = ENCODED.map((r, i) =>
+    '<tr><td>' + r.term_code + '</td><td>' + r.course_code + '</td><td>' +
+    r.raw_grade_value + '</td><td><button onclick="ENCODED.splice(' + i +
+    ',1);renderEncoded();">Remove</button></td></tr>'
+  ).join('');
+}
+ 
+function toggleOcrMode() {
+  const isLens = document.getElementById('ocr-mode').value === 'LENS_PASTE';
+  document.getElementById('box-lens').classList.toggle('hidden', !isLens);
+  document.getElementById('box-file').classList.toggle('hidden', isLens);
+}
+ 
+function resizeImageToJpegBase64(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onerror = reject;
+    reader.onload = () => {
+      const img = new Image();
+      img.onerror = reject;
+      img.onload = () => {
+        const maxDim = 1600;
+        let w = img.width, h = img.height;
+        if (w > maxDim || h > maxDim) {
+          if (w > h) { h = Math.round(h * maxDim / w); w = maxDim; }
+          else { w = Math.round(w * maxDim / h); h = maxDim; }
+        }
+        const canvas = document.createElement('canvas');
+        canvas.width = w; canvas.height = h;
+        canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+        resolve(canvas.toDataURL('image/jpeg', 0.80));
+      };
+      img.src = reader.result;
+    };
+    reader.readAsDataURL(file);
+  });
+}
+ 
+async function runOcrValidation() {
+  if (ENCODED.length === 0) return alert('Add at least one course grade first.');
+  const mode = document.getElementById('ocr-mode').value;
+  let content = '', mime = 'image/jpeg';
+  if (mode === 'LENS_PASTE') {
+    content = document.getElementById('ocr-text').value;
+    if (!content.trim()) return alert('Paste Google Lens extracted text first.');
+  } else {
+    const f = document.getElementById('ocr-file').files[0];
+    if (!f) return alert('Select a COG image file.');
+    content = await resizeImageToJpegBase64(f);
+  }
+  const payload = {
+    curriculum_version: document.getElementById('p-curr').value,
+    source_mode: mode, base64_or_text: content,
+    mime_type: mime, entries: ENCODED
+  };
+  google.script.run.withSuccessHandler(renderDiff).withFailureHandler(toastErr)
+    .apiSubmitGradeBatchForOcr(payload, '');
+}
+ 
+function renderDiff(res) {
+  LAST_BATCH = res;
+  document.getElementById('ocr-diff-panel').classList.remove('hidden');
+  const cls = res.batchStatus === 'VALIDATED' ? 'ok' : 'warn';
+  document.getElementById('ocr-summary').innerHTML =
+    '<span class="pill ' + cls + '">' + res.batchStatus + '</span> ' +
+    'Matches: ' + res.summary.exactMatchCount + ' | Mismatches: ' +
+    res.summary.mismatchCount + ' | Missing: ' + res.summary.missingInOcr +
+    ' | Temp Deleted: ' + res.tempDriveFileDeleted;
+  document.querySelector('#tbl-diff tbody').innerHTML = res.diffs.map(d => {
+    const sc = d.match_status === 'MATCH' ? 'ok' : 'err';
+    return '<tr><td>' + d.term_code + '</td><td>' + d.course_code + '</td><td>' +
+      d.encoded_grade + '</td><td>' + d.ocr_extracted_grade +
+      '</td><td><span class="pill ' + sc + '">' + d.match_status + '</span></td></tr>';
+  }).join('');
+}
+ 
+function commitBatch(action) {
+  if (!LAST_BATCH) return;
+  google.script.run.withSuccessHandler(function(r) {
+    alert('Batch result: ' + r.status);
+    ENCODED = []; renderEncoded();
+    loadProspectus();
+  }).withFailureHandler(toastErr).apiConfirmOrCorrectStaging({
+    ocr_batch_id: LAST_BATCH.ocrBatchId, action: action, entries: ENCODED
+  }, '');
+}
+ 
+function loadProspectus(studentId) {
+  google.script.run.withSuccessHandler(function(res) {
+    if (res.status === 'NO_PROFILE') return;
+    const s = res.student;
+    document.getElementById('kpis').innerHTML =
+      kpi('GWA', s.latest_gwa || '—') +
+      kpi('GWA Status', s.gwa_rule_status) +
+      kpi('Critical Courses', s.critical_course_status) +
+      kpi('Open Petitions', s.active_petition_count) +
+      kpi('Senior Standing', s.senior_standing_met ? 'MET' : 'NOT YET');
+    // Server-side template renderer escapes all student and course values.
+    document.getElementById('doc-plan').innerHTML = res.studyPlanHtml;
+    document.getElementById('doc-prospectus').innerHTML = res.prospectusHtml;
+    document.querySelector('#tbl-prosp tbody').innerHTML = (res.prospectus || []).map(function (p) {
+      return '<tr><td>' + safeText(p.course_code) + '</td><td>' + safeText(p.latest_grade) +
+        '</td><td>' + safeText(p.course_status) + '</td><td>' + safeText(p.prereq_status) +
+        '</td><td>' + safeText(p.petition_status) + '</td></tr>';
+    }).join('');
+  }).withFailureHandler(toastErr).apiGetProspectusAndPlan(studentId || '', '');
+}
+ 
+function safeText(value) {
+  return String(value === null || value === undefined ? '' : value)
+    .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+    .replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+}
+
+function printCurriculum(kind) {
+  if (kind !== 'plan' && kind !== 'prospectus') return;
+  document.body.dataset.printDocument = kind;
+  // Wait for the two source logos before opening the print dialog.
+  const root = document.getElementById(kind === 'plan' ? 'doc-plan' : 'doc-prospectus');
+  if (!root.querySelector('.curriculum-sheet')) return;
+  const pending = Array.from(root.querySelectorAll('img')).map(function (img) {
+    if (img.complete) return img.naturalWidth ? Promise.resolve() : Promise.reject(new Error('Logo not loaded'));
+    return new Promise(function (resolve,reject) { img.onload=resolve; img.onerror=reject; });
+  });
+  Promise.all(pending).then(function () { window.print(); }).catch(function () {
+    toastErr({message:'A template logo failed to load. Refresh the template before printing.'});
+  });
+}
+window.addEventListener('afterprint',function () { document.body.dataset.printDocument='prospectus'; });
+
+function kpi(lbl, val) {
+  return '<div class="kpi-box"><div class="val">' + val +
+         '</div><div class="lbl">' + lbl + '</div></div>';
+}
+ 
+function loadAdvisees() {
+  google.script.run.withSuccessHandler(function(list) {
+    document.querySelector('#tbl-advisees tbody').innerHTML = list.map(s =>
+      '<tr><td>' + s.student_id + '</td><td>' + s.surname + ', ' + s.first_name +
+      '</td><td>' + s.curriculum_version + '</td><td>' + s.latest_gwa + '</td><td>' +
+      s.critical_course_status + '</td><td>' + s.active_petition_count +
+      '</td><td><button onclick="showTab(\'tab-prospectus\',' +
+      'document.querySelectorAll(\'nav button\')[2]);loadProspectus(\'' +
+      s.student_id + '\')">Inspect</button></td></tr>'
+    ).join('');
+  }).withFailureHandler(toastErr).apiListAdvisees('');
+}
+ 
+function loadAdmin() {
+  google.script.run.withSuccessHandler(function(d) {
+    const sh = d.storageHealth;
+    document.getElementById('admin-kpis').innerHTML =
+      kpi('Total Students', d.totalStudents) +
+      kpi('Old / New', d.oldCurriculumCount + ' / ' + d.newCurriculumCount) +
+      kpi('GWA Fail', d.gwaFailCount) +
+      kpi('Open Petitions', d.openPetitionCount) +
+      kpi('Drive Used', sh.driveUsedMB + ' MB (' + sh.drivePercentUsed + '%)');
+    document.querySelector('#tbl-pets tbody').innerHTML = d.openPetitions.map(p =>
+      '<tr><td>' + p.petition_id + '</td><td>' + p.student_id + '</td><td>' +
+      p.old_course_code + '</td><td>' + p.reason_code + '</td><td>' + p.status +
+      '</td><td><button onclick="decidePet(\'' + p.petition_id +
+      '\')">Approve Special</button></td></tr>'
+    ).join('');
+  }).withFailureHandler(toastErr).apiGetAdminDashboard('');
+}
+ 
+function decidePet(pid) {
+  const memo = prompt('Enter approval memo reference (required):');
+  if (!memo) return;
+  google.script.run.withSuccessHandler(function() { loadAdmin(); })
+    .withFailureHandler(toastErr).apiDecidePetition({
+      petition_id: pid, status: 'APPROVED_SPECIAL_OFFERING',
+      resolution_type: 'SPECIAL_OFFERING', approval_doc_ref: memo
+    }, '');
+}
+</script>
+</body>
+</html>
